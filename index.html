@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #333;
+    overflow: hidden;
+  }
+  #lock-screen, #message-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+    max-width: 600px;
+  }
+  input {
+    padding: 10px;
+    font-size: 16px;
+    margin-top: 10px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+  }
+  button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    background-color: #ff66a3;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div id="lock-screen" style="display: flex;">
+  <h2>To unlock the note, tell me the name of the physicist at the beginning of Part Four who said "Now, I am become Death, the destroyer of worlds"</h2>
+  <input type="text" id="password" placeholder="Enter password">
+  <button onclick="checkPassword()">Unlock</button>
+</div>
+<div id="message-screen">
+  <h1>Happy Birthday, Nurma Safitry! 🎉</h1>
+  <p id="note"></p>
+  <p style="margin-top: 20px; font-style: italic;">— Bagus</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+const correctPassword = 'robert oppenheimer';
+const noteText = "I've had this book for years, and it gave me some perspective in life and my understanding of how human has evolve as a species. It's not a 'quick motivation' kind of read you find on on self-help book but it help you reflect and enjoy seeing the bigger picture, broaden your field of knowledge or simply having some fun knowing how history unfold.";
+
+function checkPassword() {
+  const input = document.getElementById('password').value.trim().toLowerCase();
+  if (input === correctPassword) {
+    document.getElementById('lock-screen').style.display = 'none';
+    document.getElementById('message-screen').style.display = 'flex';
+    typeWriter(noteText);
+    launchConfetti();
+  } else {
+    alert('Wrong password, try again!');
+  }
+}
+
+function typeWriter(text) {
+  let i = 0;
+  const speed = 40;
+  const noteElement = document.getElementById('note');
+  noteElement.innerHTML = '';
+  function typing() {
+    if (i < text.length) {
+      noteElement.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, speed);
+    }
+  }
+  typing();
+}
+
+function launchConfetti() {
+  const duration = 5 * 1000;
+  const animationEnd = Date.now() + duration;
+  (function frame() {
+    confetti({
+      particleCount: 5,
+      angle: 60,
+      spread: 55,
+      origin: { x: 0 }
+    });
+    confetti({
+      particleCount: 5,
+      angle: 120,
+      spread: 55,
+      origin: { x: 1 }
+    });
+    if (Date.now() < animationEnd) {
+      requestAnimationFrame(frame);
+    }
+  })();
+}
+</script>
+</body>
+</html>
